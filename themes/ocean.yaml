@@ -1,0 +1,17 @@
+# A cool alternative: blue backdrop with white and pale blue papers.
+name: ocean
+background: ['#2D6E9E', '#1F5179']
+pattern: waves
+pattern_color: '#FFFFFF'
+pattern_opacity: 0.10
+papers: ['#FFFFFF', '#E8F1F8', '#D5E6F3', '#F6F9FC', '#BFD8EC']
+accents: ['#F2B134', '#E5604A', '#1F5179']
+ink: '#14202B'
+note_papers: ['lined', '#FFF1B8', '#E8F1F8']
+tape: '#F1E7CF'
+shadow: '#0A2347'
+sheet: '#FFFFFF'
+font_title: 'Hanken Grotesk:style=ExtraBold'
+font_text: 'Hanken Grotesk:style=Regular'
+font_hand: 'Caveat:style=Regular'
+grain: 0.05

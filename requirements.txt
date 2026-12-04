@@ -1,0 +1,7 @@
+numpy>=1.26
+scipy>=1.11
+pillow>=10.0
+soundfile>=0.12
+pyyaml>=6.0
+# optional, for narration: word timings from a voice recording
+# faster-whisper>=1.0

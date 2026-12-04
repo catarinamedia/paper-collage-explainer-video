@@ -1,0 +1,17 @@
+# Warm and bright: mustard backdrop, cream papers, teal and red accents.
+name: sunny
+background: ['#E9B949', '#D9A43A']
+pattern: stripes
+pattern_color: '#FFFFFF'
+pattern_opacity: 0.10
+papers: ['#FFFDF6', '#FFF4DC', '#FFFFFF', '#F2E8D0', '#DDEEE9']
+accents: ['#1E7F74', '#C8442F', '#2C3E50']
+ink: '#1F1A14'
+note_papers: ['lined', '#DDEEE9', 'kraft']
+tape: '#F4EBD3'
+shadow: '#3A2608'
+sheet: '#FFFDF6'
+font_title: 'Hanken Grotesk:style=ExtraBold'
+font_text: 'Hanken Grotesk:style=Regular'
+font_hand: 'Caveat:style=Regular'
+grain: 0.06

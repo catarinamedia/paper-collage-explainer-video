@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paper-collage-explainer-video"
+version = "0.1.0"
+description = "Cut-paper collage explainer videos from a text file: paper pages, word-timed animation, sound."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Catarina Fidalgo"}]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "scipy>=1.11", "pillow>=10.0", "soundfile>=0.12", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+narration = ["faster-whisper>=1.0"]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["collage"]

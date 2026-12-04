@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+/stills/
+*.video.mp4
+*.mix.wav
+.DS_Store

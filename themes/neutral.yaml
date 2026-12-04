@@ -1,0 +1,17 @@
+# The default: kraft backdrop, cream and white papers, ink, three muted accents.
+name: neutral
+background: ['#C9B48F', '#B79F78']
+pattern: dots
+pattern_color: '#FFFFFF'
+pattern_opacity: 0.12
+papers: ['#FBF7EE', '#F3EBDA', '#FFFFFF', '#E9DFC9', '#DCE6EA']
+accents: ['#D9573B', '#2F6F8F', '#E8B44A']
+ink: '#22201C'
+note_papers: ['lined', '#FFF3B8', 'kraft']
+tape: '#E9DDBF'
+shadow: '#2A1E10'
+sheet: '#FBF7EE'
+font_title: 'Hanken Grotesk:style=ExtraBold'
+font_text: 'Hanken Grotesk:style=Regular'
+font_hand: 'Caveat:style=Regular'
+grain: 0.06

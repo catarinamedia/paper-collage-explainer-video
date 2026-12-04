@@ -1,0 +1,117 @@
+# Demo: a 30-second explainer with no narration. The captions carry the story, and every element enters on
+# the word that names it.  Render:  python -m collage render examples/demo/project.yaml
+title: How a letter travels
+theme: neutral          # or ocean, sunny, or a path to your own theme .yaml
+output: demo.mp4
+music: auto             # an original bed made in code; or a path to your own track; or none
+wpm: 150                # reading pace for the captions when there is no voice
+
+pages:
+  - seed: 3
+    say: "Before email, every message was a piece of paper with a long way to go."
+    elements:
+      - title: "HOW A LETTER TRAVELS"
+        at: [960, 250]
+        rot: -2
+      - prop: envelope
+        at: [700, 580]
+        w: 440
+        rot: -6
+        tape: top
+        cue: message
+      - prop: stamp
+        at: [1000, 540]
+        w: 150
+        rot: 8
+        label: "1840"
+        cue: paper
+      - label: "a long way to go"
+        at: [1340, 700]
+        rot: 3
+        cue: long
+
+  - seed: 5
+    say: "You write it, fold it, seal it, and add a stamp."
+    elements:
+      - note: ["Dear Ana,", "wish you were here!"]
+        at: [560, 540]
+        size: 54
+        rot: -4
+        paper: lined
+        cue: write
+      - prop: arrow
+        at: [930, 470]
+        w: 230
+        rot: 6
+        cue: fold
+      - prop: envelope
+        at: [1270, 540]
+        w: 430
+        rot: 5
+        cue: seal
+      - prop: stamp
+        at: [1420, 450]
+        w: 130
+        rot: -10
+        label: "5c"
+        enter: pop
+        cue: stamp
+      - label: "sealed and stamped"
+        at: [1250, 800]
+        rot: -2
+        cue: stamp
+
+  - seed: 8
+    say: "A postman carries it across town, then a train carries it across the country."
+    elements:
+      - prop: bubble
+        at: [530, 480]
+        w: 400
+        label: "across town"
+        rot: -3
+        cue: postman
+      - prop: ticket
+        at: [1080, 470]
+        w: 450
+        line1: "MAIL TRAIN"
+        line2: "Lisbon → Porto"
+        rot: 4
+        cue: train
+      - prop: clock
+        at: [1460, 700]
+        w: 200
+        rot: 0
+        enter: pop
+        cue: country
+      - label: "two days"
+        at: [1050, 760]
+        rot: -3
+        cue: country
+
+  - seed: 11
+    say: "And one morning, it lands on a doormat. Some things are worth the wait."
+    elements:
+      - prop: polaroid
+        at: [650, 470]
+        w: 300
+        rot: -5
+        caption: "home"
+        scene: city
+        tape: top
+        cue: morning
+      - prop: envelope
+        at: [1060, 560]
+        w: 360
+        rot: 3
+        enter: drop
+        cue: lands
+      - prop: star
+        at: [1360, 330]
+        w: 120
+        enter: pop
+        cue: worth
+      - title: "WORTH THE WAIT"
+        at: [1300, 760]
+        size: 56
+        rot: -2
+        cue: wait
