@@ -1,6 +1,6 @@
 # Project format
 
-A project is one YAML file. Positions are on a 1920 × 1080 canvas, `at: [x, y]` is an element's centre, `rot` is degrees clockwise.
+A project is one YAML file. Positions are on a 1920 × 1080 canvas, `at: [x, y]` is an element's centre, `rot` is degrees clockwise. Vertical and square versions are laid out from it automatically ([formats.md](formats.md)).
 
 ## Top level
 
@@ -15,6 +15,7 @@ A project is one YAML file. Positions are on a 1920 × 1080 canvas, `at: [x, y]`
 | `wpm` | `165` | Reading pace for the captions when there's no voice |
 | `music` | `auto` | `auto` (an original bed made in code), a path to your track, or `none` |
 | `bpm`, `key` | `96`, `D` | Tempo and key of the `auto` music |
+| `format` | `landscape` | The default format: `landscape`, `vertical` (Shorts, Reels, TikTok) or `square`. `--format` overrides it |
 | `pages` | | The pages, in order |
 
 ## Pages
@@ -24,7 +25,7 @@ A project is one YAML file. Positions are on a 1920 × 1080 canvas, `at: [x, y]`
 | `say` | What this page says: the narration's words for this page, or the caption |
 | `seed` | Picks the backdrop's arrangement (scraps, sheet angle, tape). Give neighbouring pages different seeds |
 | `hold` | Seconds to stay on the page after its last word (default 1.2) |
-| `elements` | What's on the page, in order. The first key of each entry says what it is |
+| `elements` | What's on the page, in order. The first key of each entry says what it is. Any element can carry a `vertical:` or `square:` block with its own `at`, `w`, `size` or `rot` for that format ([formats.md](formats.md)) |
 
 With narration, pages take their words from the recording in order: page 1 gets as many words as its `say` has, and so on. Keep `say` identical to what's spoken.
 

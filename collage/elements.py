@@ -1,5 +1,6 @@
 """The things you put on a page. Each builder returns an Element: an SVG body drawn around (0, 0), its size,
-and how it enters. Positions are on a 1920 x 1080 canvas; (x, y) is the element's centre."""
+and how it enters. Positions are on the 1920 x 1080 canvas (formats.py re-lays pages out for vertical and square);
+(x, y) is the element's centre."""
 import base64
 import io
 import random
@@ -117,7 +118,7 @@ def sticker(theme, image_path, x, y, w, rot=0, on=None, depth=3, border=12, ente
     return Element('sticker', body, out.width, out.height, x, y, rot, depth, on=on, enter=enter)
 
 
-def caption(theme, text_, size=40, y=1010, max_w=1500):
+def caption(theme, text_, size=40, y=1010, max_w=1500, cx=960):
     """The on-screen line that carries the story when there is no narration. Words appear as they are 'said'."""
     f = theme.font_text
     lines = T.wrap(text_, f, size, max_w)
@@ -133,7 +134,7 @@ def caption(theme, text_, size=40, y=1010, max_w=1500):
             ink += T.svg(x, base, wd, f, size, theme.ink)
             words.append((wd, (x - 2, base - size * 0.9, x + ww + 2, base + size * 0.3)))
             x += ww + T.width(' ', f, size)
-    e = Element('caption', body, w, h, 960, y - h / 2, 0, 2, ink=ink, enter='fade')
+    e = Element('caption', body, w, h, cx, y - h / 2, 0, 2, ink=ink, enter='fade')
     e.ink_lines = [r for _, r in words]
     e.words = [wd for wd, _ in words]
     return e

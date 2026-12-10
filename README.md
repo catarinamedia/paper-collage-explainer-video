@@ -14,6 +14,7 @@ The demo above is [`examples/demo/project.yaml`](examples/demo/project.yaml): 30
 - **Motion that feels like paper.** Elements slide, drop, pop or settle into place; handwriting is written on line by line; the camera drifts gently toward what's new; pages tear in two and fly apart into the next one.
 - **Sound.** One paper sound per element (taps, whooshes, a pen scribbling, a rip for each tear), music that dips under the voice, and a master at −14 LUFS / −1.5 dB true peak.
 - **Themes.** Colours, papers and fonts live in a small YAML file: `neutral` (kraft and cream, the default), `ocean`, `sunny`, or your own.
+- **Vertical and square too.** The same project renders as a vertical video for Shorts, Reels and TikTok and a square one for feeds. Each page is laid out again inside the area no app button covers, and `check` lists anything outside it, under the captions or too small to read on a phone.
 
 ## Quick start
 
@@ -55,13 +56,27 @@ With narration, add `voice: voice.wav` and `words: voice.words.json` (made with 
 
 The full format, every element and prop, themes and motion: [`docs/project-format.md`](docs/project-format.md). How it works inside: [`docs/how-it-works.md`](docs/how-it-works.md).
 
+## Vertical and square cuts
+
+![The demo in vertical and square](docs/demo-formats.jpg)
+
+```bash
+python -m collage stills project.yaml --format vertical --guides      # review, with the safe area drawn
+python -m collage check project.yaml                                  # problems in every format
+python -m collage render project.yaml --format all                    # landscape, vertical and square
+python -m collage render project.yaml --format vertical --pages 3-5   # a short made from pages 3 to 5
+```
+
+Pages are re-laid out automatically; any page can be laid out by hand for a format with a `vertical:` or `square:` block on its elements. Safe areas, the layout rules and cutting shorts: [`docs/formats.md`](docs/formats.md). Which file goes to which platform and how to write the posts: [`docs/posting.md`](docs/posting.md).
+
 ## Props
 
 `envelope`, `stamp`, `ticket`, `polaroid`, `star`, `arrow`, `phone`, `card`, `coin`, `bubble`, `bulb`, `magnifier`, `pin`, `clock`. All are drawn in code in a flat cut-paper style and coloured by the theme. For anything else, use your own picture as a sticker: `sticker: images/teapot.png` (a PNG with transparency gets a white die-cut edge).
 
 ## Workflow tips
 
-- Review stills before rendering: `stills` takes seconds, a render about a minute and a half per minute of video.
+- Review stills before rendering: `stills` takes seconds, a render about a minute and a half per minute of video. For vertical and square, add `--guides` and run `check`.
+- Fix a page once: every format is made from the same page, so a fix shows up in all of them.
 - One idea per page. If a page needs more than four or five elements, it's two pages.
 - Titles on paper read best flat and without a full stop.
 - Keep cue words distinct within a page, so each element lands on the right one.

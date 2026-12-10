@@ -86,20 +86,24 @@ class Sprite:
 
 
 def backdrop(theme, seed=0, sheet=True):
-    """The page behind everything: gradient and pattern, scraps peeking in from the edges, the big paper sheet."""
+    """The page behind everything: gradient and pattern, scraps peeking in from the edges, the big paper sheet.
+    Drawn for the current canvas (W x H), so it fits landscape, vertical and square alike."""
     r = random.Random(seed)
     svg = P.background(theme, W, H, seed)
     defs = ''
+    sx, sy = W / 1920, H / 1080
     spots = [(150, 90), (1770, 980), (1830, 150), (140, 960), (40, 540), (1880, 600), (960, 30), (960, 1060), (600, 1050), (1300, 30)]
     r.shuffle(spots)
+    scrap = min(sx, sy) ** 0.5                     # smaller canvases get somewhat smaller scraps
     for i, (x, y) in enumerate(spots[:6]):
-        w, h = r.uniform(360, 620), r.uniform(200, 340)
+        w, h = r.uniform(360, 620) * scrap, r.uniform(200, 340) * scrap
         kind = r.choice(['plain', 'plain', 'lined', 'grid', 'dots'])
         fid = P.uid('sh'); defs += shadow_filter(fid, 1 + i % 2, theme.shadow)
-        svg += f'<g filter="url(#{fid})"><g transform="translate({x} {y}) rotate({r.uniform(-14, 14):.1f})">{P.sheet(w, h, theme.paper(i + seed), kind, seed * 7 + i)}</g></g>'
+        svg += f'<g filter="url(#{fid})"><g transform="translate({x * sx:.0f} {y * sy:.0f}) rotate({r.uniform(-14, 14):.1f})">{P.sheet(w, h, theme.paper(i + seed), kind, seed * 7 + i)}</g></g>'
     if sheet:
         fid = P.uid('sh'); defs += shadow_filter(fid, 2, theme.shadow)
-        svg += f'<g filter="url(#{fid})"><g transform="translate(960 530) rotate({r.uniform(-1.2, 1.2):.2f})">{P.sheet(1640, 860, theme.sheet, "plain", seed + 4, amp=5)}</g></g>'
-        tx, ty, tr = r.choice((70, 1850)), r.choice((420, 560)), r.choice((-60, 60, 80))
-        svg += f'<g transform="translate({tx} {ty}) rotate({tr})">{P.tape(170, 40, theme.tape, seed)}</g>'
+        mx, my = 140 * min(1, sx * 1.4), 110 * min(1, sy * 1.4)
+        svg += f'<g filter="url(#{fid})"><g transform="translate({W / 2:.0f} {H / 2 - 10 * sy:.0f}) rotate({r.uniform(-1.2, 1.2):.2f})">{P.sheet(W - 2 * mx, H - 2 * my, theme.sheet, "plain", seed + 4, amp=5)}</g></g>'
+        tx, ty, tr = r.choice((70 * sx, W - 70 * sx)), r.choice((420 * sy, 560 * sy)), r.choice((-60, 60, 80))
+        svg += f'<g transform="translate({tx:.0f} {ty:.0f}) rotate({tr})">{P.tape(170, 40, theme.tape, seed)}</g>'
     return grain(rasterize(svg, W, H, defs), theme.grain, seed + 1000)
